@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MathQuest | Fun STEM Quizzes</title>
+    <title>MindPulse | Fun STEM & General Knowledge Quizzes</title>
+    
+    <meta name="description" content="Challenge your brain with MindPulse! Play fun quizzes on Science, History, Math, and Games. Test your knowledge and climb the global leaderboard.">
+    <meta name="keywords" content="STEM quiz, math game, science trivia, online quiz, brain games">
+    <link rel="manifest" href="manifest.json">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); }
@@ -24,64 +29,48 @@
         </div>
 
         <header class="text-center mb-10">
-            <h1 class="text-5xl font-black bg-gradient-to-tr from-blue-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent italic">MathQuest</h1>
-            <p class="text-slate-500 text-[10px] font-bold tracking-[0.3em] uppercase mt-2">Serverless Learning Engine</p>
+            <h1 class="text-5xl font-black bg-gradient-to-tr from-cyan-400 via-blue-500 to-emerald-400 bg-clip-text text-transparent italic">MindPulse</h1>
+            <p class="text-slate-500 text-[10px] font-bold tracking-[0.3em] uppercase mt-2">Master the World of STEM</p>
         </header>
 
         <section id="login-screen" class="text-center space-y-4">
+            <p class="text-slate-400 text-sm mb-6">Test your brain, challenge your friends, and see where you rank on the leaderboard.</p>
             <button onclick="handleLogin('google')" class="w-full bg-white text-black font-bold py-4 rounded-2xl flex items-center justify-center gap-3 hover:bg-slate-200 transition-all">
-                <img src="https://www.google.com/favicon.ico" class="w-5"> Continue with Google
+                <img src="https://www.google.com/favicon.ico" class="w-5"> Play with Google
             </button>
             <button onclick="handleLogin('guest')" class="w-full bg-slate-800 text-slate-300 font-bold py-4 rounded-2xl border border-slate-700 hover:bg-slate-700 transition-all">
-                Play as Guest
+                Quick Play as Guest
             </button>
         </section>
 
         <section id="setup-screen" class="hidden space-y-6">
             <div class="space-y-4">
-                <label class="block text-[10px] font-black text-slate-500 uppercase ml-1">Subject</label>
+                <label class="block text-[10px] font-black text-slate-500 uppercase ml-1">Pick Your Topic</label>
                 <select id="category-select" class="w-full bg-slate-900 border border-slate-800 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-blue-500 appearance-none">
-                    <option value="any">🌍 Any Category</option>
+                    <option value="any">🌍 Surprise Me!</option>
                     <option value="9">General Knowledge</option>
-                    <option value="10">Books</option>
-                    <option value="11">Film</option>
-                    <option value="12">Music</option>
-                    <option value="13">Musicals & Theatres</option>
-                    <option value="14">Television</option>
-                    <option value="15">Video Games</option>
-                    <option value="16">Board Games</option>
                     <option value="17">Science & Nature</option>
-                    <option value="18">Science: Computers</option>
-                    <option value="19">Science: Mathematics</option>
-                    <option value="20">Mythology</option>
-                    <option value="21">Sports</option>
+                    <option value="18">Computers</option>
+                    <option value="19">Mathematics</option>
                     <option value="22">Geography</option>
                     <option value="23">History</option>
-                    <option value="24">Politics</option>
-                    <option value="25">Art</option>
-                    <option value="26">Celebrities</option>
-                    <option value="27">Animals</option>
-                    <option value="28">Vehicles</option>
-                    <option value="29">Comics</option>
-                    <option value="30">Science: Gadgets</option>
-                    <option value="31">Japanese Anime & Manga</option>
-                    <option value="32">Cartoon & Animations</option>
+                    <option value="30">Gadgets</option>
                 </select>
                 <div class="grid grid-cols-2 gap-4">
                     <select id="difficulty" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 outline-none">
-                        <option value="any">Any Difficulty</option>
-                        <option value="easy">Easy</option>
-                        <option value="medium" selected>Medium</option>
-                        <option value="hard">Hard</option>
+                        <option value="any">Any Skill Level</option>
+                        <option value="easy">Beginner</option>
+                        <option value="medium" selected>Intermediate</option>
+                        <option value="hard">Expert</option>
                     </select>
                     <select id="game-mode" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 outline-none">
-                        <option value="free">Free Flow</option>
-                        <option value="timed">Timed (15s)</option>
+                        <option value="free">Relaxed Mode</option>
+                        <option value="timed">Beat the Clock</option>
                     </select>
                 </div>
             </div>
             <button onclick="startGame()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-5 rounded-[2rem] transition-all">
-                Start Game
+                Start Quiz
             </button>
         </section>
 
@@ -98,14 +87,14 @@
         </section>
 
         <section id="result-screen" class="hidden text-center space-y-6">
-            <div class="text-6xl">🏆</div>
-            <h2 class="text-3xl font-bold">Finished!</h2>
-            <p id="final-stats" class="text-slate-400"></p>
+            <div class="text-6xl">⭐</div>
+            <h2 class="text-3xl font-bold">Quiz Complete!</h2>
+            <p id="final-stats" class="text-slate-400 text-lg"></p>
             <div id="guest-history" class="hidden p-4 bg-slate-900/50 rounded-2xl border border-slate-800 text-left">
-                <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Local History (Guest)</p>
+                <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Your Recent Scores</p>
                 <div id="history-list" class="space-y-1 text-xs text-slate-400"></div>
             </div>
-            <button onclick="location.reload()" class="w-full bg-slate-800 py-4 rounded-2xl font-bold border border-slate-700">Play Again</button>
+            <button onclick="location.reload()" class="w-full bg-blue-600 py-4 rounded-2xl font-bold hover:bg-blue-500 transition-all">Play Again</button>
         </section>
     </main>
 
@@ -114,11 +103,9 @@
         import { getAuth, GoogleAuthProvider, signInWithPopup, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
         import { getFirestore, collection, query, where, limit, getDocs, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-        // CONFIG: Applied project credentials
         const firebaseConfig = {
             apiKey: "AIzaSyBwrLPDergiRo47YAI0R-tpEz2rtAehbW4",
             authDomain: "flaskapplication-adf79.firebaseapp.com",
-            databaseURL: "https://flaskapplication-adf79-default-rtdb.asia-southeast1.firebasedatabase.app",
             projectId: "flaskapplication-adf79",
             storageBucket: "flaskapplication-adf79.firebasestorage.app",
             messagingSenderId: "351990741743",
@@ -138,7 +125,7 @@
                 if (type === 'google') await signInWithPopup(auth, provider);
                 else await signInAnonymously(auth);
             } catch (e) { 
-                alert("Login Error: Ensure 'localhost' is added to Authorized Domains in Firebase."); 
+                alert("Login Error: Check your internet or Firebase Authorized Domains."); 
             }
         };
 
@@ -147,7 +134,7 @@
                 document.getElementById('login-screen').classList.add('hidden');
                 document.getElementById('setup-screen').classList.remove('hidden');
                 document.getElementById('user-profile').classList.remove('hidden');
-                document.getElementById('user-name').innerText = user.isAnonymous ? "Guest Explorer" : user.displayName;
+                document.getElementById('user-name').innerText = user.isAnonymous ? "Guest Player" : user.displayName;
                 if (!user.isAnonymous) {
                     document.getElementById('user-photo').src = user.photoURL;
                     document.getElementById('user-photo').classList.remove('hidden');
@@ -157,39 +144,35 @@
         });
 
         window.startGame = async () => {
-				const catVal = document.getElementById('category-select').value;
-				const diffVal = document.getElementById('difficulty').value;
-				gameMode = document.getElementById('game-mode').value;
+            const catVal = document.getElementById('category-select').value;
+            const diffVal = document.getElementById('difficulty').value;
+            gameMode = document.getElementById('game-mode').value;
 
-				document.getElementById('setup-screen').classList.add('hidden');
-				document.getElementById('quiz-screen').classList.remove('hidden');
-				if (gameMode === 'timed') document.getElementById('timer-container').classList.remove('hidden');
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            if (gameMode === 'timed') document.getElementById('timer-container').classList.remove('hidden');
 
-				let constraints = [];
-				if (catVal !== 'any') constraints.push(where("category_id", "==", parseInt(catVal)));
-				if (diffVal !== 'any') constraints.push(where("difficulty", "==", diffVal));
-				
-				// We try to find questions in a random range first
-				constraints.push(where("random", ">=", Math.random()));
-				constraints.push(limit(8));
+            let constraints = [];
+            if (catVal !== 'any') constraints.push(where("category_id", "==", parseInt(catVal)));
+            if (diffVal !== 'any') constraints.push(where("difficulty", "==", diffVal));
+            constraints.push(where("random", ">=", Math.random()));
+            constraints.push(limit(8));
 
-				try {
-					const snap = await getDocs(query(collection(db, "questions"), ...constraints));
-					questions = snap.docs.map(doc => doc.data());
+            try {
+                const snap = await getDocs(query(collection(db, "questions"), ...constraints));
+                questions = snap.docs.map(doc => doc.data());
 
-					// ERROR HANDLING FOR EMPTY COMBINATIONS
-					if (questions.length === 0) {
-						alert("This combination is not available in the free edition. Please select another one.");
-						location.reload(); // Returns them to the setup screen
-						return;
-					}
-					renderQuestion();
-				} catch (e) {
-					console.error(e);
-					alert("Error: A composite index is required. Check the browser console for the direct link.");
-				}
-			};
-		
+                if (questions.length === 0) {
+                    alert("No questions found for this setup. Try a different topic!");
+                    location.reload();
+                    return;
+                }
+                renderQuestion();
+            } catch (e) {
+                console.error(e);
+                alert("Database Error: Make sure your Firestore indexes are built.");
+            }
+        };
 
         function renderQuestion() {
             const q = questions[currentIdx];
@@ -236,7 +219,7 @@
 
             document.getElementById('score-text').innerText = `Score: ${score}`;
             setTimeout(() => { 
-                if (++currentIdx < 8) renderQuestion(); // UPDATED: Loop until 8
+                if (++currentIdx < 8) renderQuestion(); 
                 else finishGame(); 
             }, 1500);
         }
@@ -244,7 +227,7 @@
         async function finishGame() {
             document.getElementById('quiz-screen').classList.add('hidden');
             document.getElementById('result-screen').classList.remove('hidden');
-            document.getElementById('final-stats').innerText = `Challenge Complete! Score: ${score}/8`;
+            document.getElementById('final-stats').innerText = `You scored ${score} out of 8!`;
 
             const user = auth.currentUser;
             const catName = document.getElementById('category-select').options[document.getElementById('category-select').selectedIndex].text;
